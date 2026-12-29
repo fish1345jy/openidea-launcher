@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+build/
+dist/
+*.app/
+*.zip
+*.dmg
+*.dSYM/
+.idea/
+.swiftpm/
+*.xcuserstate
