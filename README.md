@@ -2,22 +2,21 @@
 
 English | [简体中文](README_ZH.md)
 
-A lightweight, native macOS project launcher for [OpenIDEA](https://github.com/l0ng-ai/openidea). Press a global shortcut anywhere to fuzzy-search and open your Java projects—just like Spotlight or JetBrains Toolbox.
+**Switch to [OpenIDEA](https://github.com/l0ng-ai/openidea) without losing easy access to your existing Java projects.**
 
-Built with pure Swift and AppKit, zero third-party dependencies, no Dock icon, and 100% offline.
+OpenIDEA Launcher is a lightweight, native macOS menu bar app that brings your OpenIDEA, IntelliJ IDEA and JetBrains Toolbox project history into one searchable list. Press a global shortcut to find and open a project in OpenIDEA, without browsing folders or rebuilding a list of favorites.
 
-## Features
+**[Download for macOS](https://github.com/fish1345jy/openidea-launcher/releases/latest)** · [Build from source](#option-2-build--install-from-source) · [Report an issue](https://github.com/fish1345jy/openidea-launcher/issues)
 
-- **Global Shortcut**: Defaults to `⇧⌘Y`. Customize the key combination right inside the launcher panel or from the menu bar, with conflict detection and one-click reset.
-- **Automatic Project History Discovery**: Automatically aggregates projects from multiple sources and caches them locally so older projects aren't lost when IDE recent lists roll over:
-  - OpenIDEA (`recent.json`, `recent-groups.json`, `history`)
-  - IntelliJ IDEA (Ultimate & Community `recentProjects.xml`)
-  - JetBrains Toolbox (imports IntelliJ IDEA projects only; skips hidden items and non-IDEA tools)
-- **Custom Scan Directories**: Optionally add one or more workspace folders via the menu bar or panel footer. Scans up to 3 levels deep for Maven (`pom.xml`), Gradle (`settings.gradle*`, `build.gradle*`), and `.idea` Java projects, stops at multi-module build roots, and skips `target`, `build`, `node_modules`, etc.
-- **Fast Fuzzy Search**: Supports exact, prefix, substring, multi-keyword, alias, subsequence (e.g. `order api` or `oa` → `order-api-service`), and path matching, sorted by most recently opened.
-- **Missing Path Cleanup**: Deleted or moved project directories are clearly marked as missing and can be removed from the launcher with one click—without deleting files on disk or modifying IDE config files. If a directory reappears later, it is automatically shown again.
-- **Native Launch at Login**: Toggle login auto-start directly from the menu bar via macOS `SMAppService`.
-- **100% Local & Private**: No network requests, no analytics, and no hardcoded local paths.
+macOS 13+ · Apple Silicon & Intel · Swift + AppKit · No third-party dependencies · MIT
+
+## Quick start
+
+1. Install the launcher using the download or source build instructions below.
+2. Press `⇧⌘Y` from any app to open the search panel.
+3. Type a project name or abbreviation (e.g. `oa` to find `order-api-service`), then press Enter to open it in OpenIDEA.
+
+Existing project records are discovered automatically where available. If a project is not in your IDE history, add its workspace folder to the scan directories. The launcher reads existing IDE history; it does not migrate project files or modify IDE settings.
 
 ## Requirements
 
@@ -26,7 +25,15 @@ Built with pure Swift and AppKit, zero third-party dependencies, no Dock icon, a
 
 ## Installation
 
-### Option 1: Build & Install from Source (Recommended)
+### Option 1: Download the prebuilt app
+
+1. Open the [latest release](https://github.com/fish1345jy/openidea-launcher/releases/latest) and download the macOS Universal ZIP from Assets (not the source code archive).
+2. Check the archive's SHA-256 against the checksum published with the release if you want to verify the download.
+3. Extract the archive, move `OpenIDEA Launcher.app` to `/Applications`, then launch it.
+
+> **Signing and first launch:** The current release is ad-hoc signed and has not been notarized by Apple. macOS may reject the first launch. Review the source and download provenance before running it; see [Apple's guidance on opening downloaded apps](https://support.apple.com/en-us/102445). You can also build from source below. The app's interface is currently in Simplified Chinese.
+
+### Option 2: Build & Install from Source
 
 No full Xcode installation is required—only Apple's Xcode Command Line Tools (install via `xcode-select --install` if needed):
 
@@ -40,18 +47,18 @@ open "/Applications/OpenIDEA Launcher.app"
 
 > If you prefer SSH, replace the first command with `git clone git@github.com:fish1345jy/openidea-launcher.git`.
 
-### Option 2: Prebuilt App (GitHub Releases)
+## Features
 
-If a prebuilt archive is attached on the [Releases](https://github.com/fish1345jy/openidea-launcher/releases) page:
-
-1. Extract the archive and move `OpenIDEA Launcher.app` to `/Applications`.
-2. Because this open-source app uses ad-hoc signing (without a paid Apple Developer ID notarization certificate), macOS Gatekeeper may block the first launch. You can allow it in either way:
-   - **Right-click** `OpenIDEA Launcher.app` → **Open** → confirm in the dialog; or
-   - Run in Terminal:
-     ```bash
-     xattr -cr "/Applications/OpenIDEA Launcher.app"
-     open "/Applications/OpenIDEA Launcher.app"
-     ```
+- **Global Shortcut**: Defaults to `⇧⌘Y`. Customize the key combination right inside the launcher panel or from the menu bar, with conflict detection and one-click reset.
+- **Automatic Project History Discovery**: Automatically aggregates projects from multiple sources and caches them locally so older projects aren't lost when IDE recent lists roll over:
+  - OpenIDEA (`recent.json`, `recent-groups.json`, `history`)
+  - IntelliJ IDEA (Ultimate & Community `recentProjects.xml`)
+  - JetBrains Toolbox (imports IntelliJ IDEA projects only; skips hidden items and non-IDEA tools)
+- **Custom Scan Directories**: Optionally add one or more workspace folders via the menu bar or panel footer. Scans up to 3 levels deep for Maven (`pom.xml`), Gradle (`settings.gradle*`, `build.gradle*`), and `.idea` Java projects, stops at multi-module build roots, and skips `target`, `build`, `node_modules`, etc.
+- **Fast Fuzzy Search**: Supports exact, prefix, substring, multi-keyword, alias, subsequence (e.g. `order api` or `oa` → `order-api-service`), and path matching, sorted by most recently opened.
+- **Missing Path Cleanup**: Deleted or moved project directories are clearly marked as missing and can be removed from the launcher with one click—without deleting files on disk or modifying IDE config files. If a directory reappears later, it is automatically shown again.
+- **Native Launch at Login**: Toggle login auto-start directly from the menu bar via macOS `SMAppService`.
+- **100% Local & Private**: No network requests, no analytics, and no hardcoded local paths.
 
 ## Usage
 
