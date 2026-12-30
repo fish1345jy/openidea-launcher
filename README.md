@@ -10,6 +10,12 @@ OpenIDEA Launcher is a lightweight, native macOS menu bar app that brings your O
 
 macOS 13+ · Apple Silicon & Intel · Swift + AppKit · No third-party dependencies · MIT
 
+## 10-second demo
+
+![Illustrated demo: press the global shortcut, search for a sample project, and open it in OpenIDEA](docs/demo.gif)
+
+*Illustrated workflow using sample projects, not a screen recording.* [MP4 version](docs/demo.mp4)
+
 ## Quick start
 
 1. Install the launcher using the download or source build instructions below.

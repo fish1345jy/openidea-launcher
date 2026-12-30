@@ -10,6 +10,12 @@ OpenIDEA Launcher 是一款轻量级 macOS 原生菜单栏启动器，将 OpenID
 
 macOS 13+ · Apple Silicon 与 Intel · Swift + AppKit · 无第三方依赖 · MIT 开源
 
+## 10 秒演示
+
+![全局快捷键唤出、搜索示例项目并用 OpenIDEA 打开](docs/demo.gif)
+
+*流程示意，使用虚构项目，并非实机录屏。* [MP4 视频版](docs/demo.mp4)
+
 ## 快速开始
 
 1. 按照下方说明下载预编译包或从源码编译安装。
