@@ -2,22 +2,21 @@
 
 [English](README.md) | 简体中文
 
-轻量级 macOS 原生项目启动器，让你像使用 Spotlight / JetBrains Toolbox 一样，通过全局快捷键快速模糊搜索并使用 [OpenIDEA](https://github.com/l0ng-ai/openidea) 打开 Java 项目。
+**从 IntelliJ IDEA 切换到 [OpenIDEA](https://github.com/l0ng-ai/openidea)，不必重新整理旧 Java 项目的入口。**
 
-纯 Swift + AppKit 开发，无任何第三方依赖，常驻菜单栏且不占用 Dock，完全离线运行。
+OpenIDEA Launcher 是一款轻量级 macOS 原生菜单栏启动器，将 OpenIDEA、IntelliJ IDEA 和 JetBrains Toolbox 中已有的项目历史汇总到同一个搜索列表中。通过全局快捷键即可搜索并用 OpenIDEA 打开项目，不用反复翻找本地目录或手动维护收藏列表。
 
-## 功能特性
+**[下载 macOS 版本](https://github.com/fish1345jy/openidea-launcher/releases/latest)** · [从源码编译](#方式二从源码编译安装) · [问题反馈](https://github.com/fish1345jy/openidea-launcher/issues)
 
-- **全局快捷键唤起**：默认 `⇧⌘Y`，支持在搜索面板右上角或菜单栏自定义组合键，支持冲突保护与恢复默认。
-- **自动汇聚历史项目**：无需繁琐配置，默认自动读取以下来源的最近项目记录，并在本地持久化以防 IDE 最近列表滚动丢失：
-  - OpenIDEA（`recent.json`、`recent-groups.json`、`history`）
-  - IntelliJ IDEA（Ultimate / Community 各版本 `recentProjects.xml`）
-  - JetBrains Toolbox（仅导入关联 IntelliJ IDEA 的项目，自动跳过已隐藏项和其他 IDE 项目）
-- **自定义扫描目录**：可通过菜单栏或面板底部「扫描目录」添加一个或多个代码根目录（向下扫描 3 层，自动识别 Maven / Gradle / `.idea` Java 项目，遇到多模块构建根目录自动停止，跳过 `target`、`build`、`node_modules` 等目录）。
-- **模糊与多关键词搜索**：支持按项目名、别名、缩写子序列、多关键词及路径搜索（例如输入 `order api` 或 `oa` 定位 `order-api-service`），同名项目清晰展示路径区分，优先按最近打开时间排序。
-- **失效路径管理**：已删除或移动的项目会标记为「路径失效」，可一键从启动器移除（仅隐藏记录，不删本地文件、不修改 IDE 历史；路径恢复后会自动重新出现）。
-- **原生登录自启**：通过 macOS `SMAppService` 一键开关登录时自动启动。
-- **100% 本地隐私安全**：不联网、无遥测，仅在本地读写启动器自身的偏好与历史记录。
+macOS 13+ · Apple Silicon 与 Intel · Swift + AppKit · 无第三方依赖 · MIT 开源
+
+## 快速开始
+
+1. 按照下方说明下载预编译包或从源码编译安装。
+2. 在任意应用中按 `⇧⌘Y`，呼出搜索窗口。
+3. 输入项目名或缩写（例如输入 `oa` 找到 `order-api-service`），按回车即可用 OpenIDEA 打开。
+
+启动器会自动读取现有的项目历史。如果项目未出现在 IDE 历史中，可将对应代码根目录添加到扫描目录。启动器只读取已有项目记录，不迁移项目文件、不修改 IDE 配置。
 
 ## 运行环境
 
@@ -26,7 +25,15 @@
 
 ## 安装方式
 
-### 方式一：从源码一键编译安装（推荐）
+### 方式一：下载预编译包
+
+1. 打开 [最新版本](https://github.com/fish1345jy/openidea-launcher/releases/latest)，在 Assets 中下载 macOS Universal ZIP（不要误选 Source code 源码压缩包）。
+2. 如需验证下载文件的完整性，可对照 Release 中发布的 SHA-256 校验值。
+3. 解压后，将 `OpenIDEA Launcher.app` 拖入 `/Applications`（应用程序）目录，然后启动。
+
+> **签名及首次启动：** 当前发布包使用 ad-hoc 签名，尚未经过 Apple 公证（notarization），首次启动时 macOS 可能阻止打开。请先确认源码及下载来源，再参考 [Apple 官方安全打开应用指南](https://support.apple.com/en-us/102445)；也可选择下方的源码编译方式。
+
+### 方式二：从源码编译安装
 
 无需安装完整 Xcode，只需 macOS 自带的 Xcode Command Line Tools（如未安装，先执行 `xcode-select --install`）：
 
@@ -40,18 +47,18 @@ open "/Applications/OpenIDEA Launcher.app"
 
 > 使用 SSH 克隆可将第一行替换为 `git clone git@github.com:fish1345jy/openidea-launcher.git`。
 
-### 方式二：下载预编译包（GitHub Releases）
+## 功能特性
 
-如果仓库的 [Releases](https://github.com/fish1345jy/openidea-launcher/releases) 页面提供了压缩包：
-
-1. 下载并解压，将 `OpenIDEA Launcher.app` 拖入 `/Applications`（应用程序）目录。
-2. 由于本开源应用采用本地 ad-hoc 签名（无付费 Apple Developer ID 公证证书），首次打开如遇到 macOS 安全提示，可采用以下任一方式放行：
-   - **右键** `OpenIDEA Launcher.app` → 点击「打开」→ 在弹窗中确认打开；或
-   - 在终端执行：
-     ```bash
-     xattr -cr "/Applications/OpenIDEA Launcher.app"
-     open "/Applications/OpenIDEA Launcher.app"
-     ```
+- **全局快捷键唤起**：默认 `⇧⌘Y`，支持在搜索面板右上角或菜单栏自定义组合键，支持冲突保护与恢复默认。
+- **自动汇聚历史项目**：无需繁琐配置，默认自动读取以下来源的最近项目记录，并在本地持久化以防 IDE 最近列表滚动丢失：
+  - OpenIDEA（`recent.json`、`recent-groups.json`、`history`）
+  - IntelliJ IDEA（Ultimate / Community 各版本 `recentProjects.xml`）
+  - JetBrains Toolbox（仅导入关联 IntelliJ IDEA 的项目，自动跳过已隐藏项和其他 IDE 项目）
+- **自定义扫描目录**：可通过菜单栏或面板底部「扫描目录」添加一个或多个代码根目录（向下扫描 3 层，自动识别 Maven / Gradle / `.idea` Java 项目，遇到多模块构建根目录自动停止，跳过 `target`、`build`、`node_modules` 等目录）。
+- **模糊与多关键词搜索**：支持按项目名、别名、缩写子序列、多关键词及路径搜索（例如输入 `order api` 或 `oa` 定位 `order-api-service`），同名项目清晰展示路径区分，优先按最近打开时间排序。
+- **失效路径管理**：已删除或移动的项目会标记为「路径失效」，可一键从启动器移除（仅隐藏记录，不删本地文件、不修改 IDE 历史；路径恢复后会自动重新出现）。
+- **原生登录自启**：通过 macOS `SMAppService` 一键开关登录时自动启动。
+- **100% 本地隐私安全**：不联网、无遥测，仅在本地读写启动器自身的偏好与历史记录。
 
 ## 使用说明
 
